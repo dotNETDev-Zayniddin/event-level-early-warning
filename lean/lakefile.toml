@@ -1,0 +1,22 @@
+name = "CyberLean"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["CyberLean"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+# Mathlib'ning copyright-header linteri tadqiqot fayllari uchun shovqin
+weak.linter.style.header = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"  # Mathlib v4.37.0-rc1 tegi, commit bo'yicha mahkamlangan
+
+[[lean_lib]]
+name = "CyberLean"
+# lake build barcha CyberLean.* modullarini qamrab olsin (root import qilmagan bo'lsa ham)
+globs = ["CyberLean.+"]
